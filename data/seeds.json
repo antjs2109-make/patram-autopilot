@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "note": "One-click demo packs (synthetic). as_of 2026-12-20.",
+    "as_of": "2026-12-20"
+  },
+  "seeds": [
+    {
+      "id": "clean-vendor",
+      "title": "Vendor Compliance — Clean Pack",
+      "subtitle": "4 valid documents · auto-clear path",
+      "playbook_id": "vendor-compliance",
+      "as_of": "2026-12-20",
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "expense-trap",
+      "title": "Invoice + Receipt — Amount Trap",
+      "subtitle": "Tax invoice ₹48,380 vs receipt ₹45,000",
+      "playbook_id": "expense-claim",
+      "as_of": "2026-12-20",
+      "documents": [
+        {
+          "name": "Tax Invoice",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nTAX INVOICE\n\nInvoice No.: SYN-INV-2026-118\nInvoice Date: 2026-12-05\nVendor: Suryodaya Precision Components Pvt. Ltd.\nBill To: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nGSTIN: SYN-GST-0042\nDescription: CNC machined mounting brackets — 500 units\nSubtotal: INR 41,000\nTax: INR 7,380\nTotal: INR 48,380\n"
+        },
+        {
+          "name": "Cash Receipt",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCASH RECEIPT\n\nReceipt No.: SYN-RCP-2026-204\nReceipt Date: 2026-12-05\nVendor: Suryodaya Precision Components Pvt. Ltd.\nReceived From: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nAmount Received: INR 45,000\nPayment Method: Bank transfer (NEFT, fictional reference)\nPaid Stamp: PAID\n"
+        }
+      ]
+    },
+    {
+      "id": "contract-abstain",
+      "title": "Application + Contract — Blurred Scan",
+      "subtitle": "Blurred term + illegible buyer signature",
+      "playbook_id": "contract-intake",
+      "as_of": "2026-12-20",
+      "documents": [
+        {
+          "name": "Registration Application",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nSERVICE PROVIDER REGISTRATION APPLICATION\n\nApplication No.: APP-SYN-2026-208\nApplicant Name: Nilgiri Industrial Fasteners Pvt. Ltd.\nSignatory Name: V. Nair\nRequested Start Date: 2027-01-02\nEstimated Annual Value: INR 1,200,000\nCategory: Industrial fasteners and fixings\nSignature: /s/ V. Nair\n"
+        },
+        {
+          "name": "Service Agreement",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nSERVICE AGREEMENT\n\nContract No.: CTR-SYN-2026-031\nCounterparty: Nilgiri Industrial Fasteners Pvt. Ltd.\nEffective Date: 2027-01-02\nTerm: [blurred] months\nAnnual Value: INR 1,200,000\nPayment Terms: Net 45 days\nSigned By (Service Provider): /s/ V. Nair\nSigned By (Buyer): [illegible]\n"
+        }
+      ]
+    }
+  ]
+}

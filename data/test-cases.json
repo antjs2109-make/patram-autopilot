@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "suite": "patram-track1-vendor-compliance",
+    "version": "1.0",
+    "scenario": "Vendor Compliance & Safety Certificate Gatekeeper (Track 1: Paperwork on autopilot)",
+    "default_as_of": "2026-12-20",
+    "cases": 15,
+    "distribution": {
+      "PASS": 5,
+      "FAIL": 6,
+      "ABSTAIN": 4
+    },
+    "expected_written_before_run": true,
+    "data_policy": "100% synthetic English documents. No real Aadhaar, PAN, bank or medical records; all names, numbers and authorities are fictional.",
+    "abstain_rule": "Values that are blurred/occluded (confidence 0) or read with OCR confidence < 0.80 are never guessed: the case is ABSTAINED with a reason code for human review.",
+    "precedence": "FAIL (any hard rule violation) > ABSTAIN (any unreadable/low-confidence item) > PASS.",
+    "generated_by": "scripts/build_data.py"
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Clean baseline — all four documents valid",
+      "category": "clean",
+      "description": "Business registration, ISO 45001 safety certificate, COI (USD 2.0M) and signed undertaking; names identical.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "PASS",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "rationale": "Every rule satisfied: no gaps, names match, all dates in the future, coverage above the USD 1.0M minimum."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Boundary — certificate valid on the check date (inclusive)",
+      "category": "boundary",
+      "description": "Safety certificate Valid Until is exactly the check date 2026-12-20.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "PASS",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "rationale": "Business rule R-EXP-01: a certificate is valid through its Valid Until date; valid_until >= as_of passes (delta = 0)."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2026-12-20\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Entity name cosmetic variants (Pvt. Ltd. / Private Limited)",
+      "category": "clean",
+      "description": "Same legal entity written four different ways across the four documents.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "PASS",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "rationale": "normalize_entity() maps Private->pvt, Limited->ltd and strips punctuation, so cosmetic variants compare equal."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: suryodaya precision components pvt. ltd\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Private Ltd, hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Private Ltd\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Minimum coverage boundary + extra covering letter",
+      "category": "boundary",
+      "description": "Coverage Limit equals exactly USD 1,000,000; a fifth covering-letter document is also uploaded.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "PASS",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "rationale": "Coverage == minimum passes (>=); an unrecognised supporting document is classified 'other' and is non-blocking."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 1,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        },
+        {
+          "name": "Covering Letter",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCOVERING LETTER\n\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\nSubject: Quarterly vendor compliance pack\n\nDear Sir or Madam,\nPlease find enclosed four supporting papers for the quarterly vendor compliance clearance.\nWe confirm that all enclosed papers are current as of 2026-12-01.\nYours faithfully,\nAnanya Kulkarni, Director\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Mixed date and money formats",
+      "category": "clean",
+      "description": "Dates written as '15 Jan 2026', '30 June 2027', 'March 31, 2027', '12 April 2024', '01-Dec-2026'; coverage as 'USD 1.25 Million'.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "PASS",
+        "reason_codes": [
+          "ALL_CHECKS_PASSED"
+        ],
+        "rationale": "All date formats parse to the same calendar dates; 'USD 1.25 Million' parses to 1,250,000 USD >= minimum."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 12 April 2024\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 15 Jan 2026\nValid Until: 30 June 2027\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: March 31, 2027\nCoverage Limit: USD 1.25 Million\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 01-Dec-2026\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Expired 1-Day Trap — certificate expired 1 day before check date",
+      "category": "trap",
+      "description": "Signature, seal and legal name are perfect; only Valid Until (2026-12-19) is one day before the check date 2026-12-20.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "FAIL",
+        "reason_codes": [
+          "CERT_EXPIRED"
+        ],
+        "rationale": "Keyword-matching models read 'Valid Until' as present and pass it; date arithmetic on R-EXP-01 catches the 1-day expiry."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2026-12-19\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Coverage below minimum — USD 500,000 vs required USD 1,000,000",
+      "category": "trap",
+      "description": "COI is in force and names match, but Coverage Limit is USD 500,000.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "FAIL",
+        "reason_codes": [
+          "COVERAGE_BELOW_MINIMUM"
+        ],
+        "rationale": "R-COI-01: 500,000 < 1,000,000 minimum (shortfall USD 500,000)."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 500,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Cross-document entity mismatch ('Component' vs 'Components')",
+      "category": "trap",
+      "description": "COI Insured is 'Suryodaya Precision Component Pvt. Ltd.' — one letter missing versus the other three documents.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "FAIL",
+        "reason_codes": [
+          "ENTITY_NAME_MISMATCH"
+        ],
+        "rationale": "R-NAME-01 compares normalised legal names across all four documents; a one-letter difference is a mismatch."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Component Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Missing signature — undertaking signature line blank",
+      "category": "trap",
+      "description": "All fields valid, but the undertaking Signature line reads [blank].",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "FAIL",
+        "reason_codes": [
+          "MISSING_SIGNATURE"
+        ],
+        "rationale": "A blank signature line is a hard failure (R-SIGN-01), not an abstention: the document is plainly unsigned."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: [blank]\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Missing required document — undertaking not submitted",
+      "category": "trap",
+      "description": "Only three of the four required documents are uploaded.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "FAIL",
+        "reason_codes": [
+          "MISSING_DOCUMENT"
+        ],
+        "rationale": "R-DOC-01 detects that the undertaking is absent; dependent rules are marked skipped."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Wrong document — tax invoice uploaded instead of safety certificate",
+      "category": "trap",
+      "description": "The pack contains business registration, COI, undertaking and a TAX INVOICE in place of the safety certificate.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "FAIL",
+        "reason_codes": [
+          "MISSING_DOCUMENT",
+          "WRONG_DOCUMENT"
+        ],
+        "rationale": "The invoice is classified as a document from another process (R-DOC-02 WRONG_DOCUMENT); the safety certificate is then missing (R-DOC-01)."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Tax Invoice",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nTAX INVOICE\n\nInvoice No.: SYN-INV-2026-118\nInvoice Date: 2026-12-05\nVendor: Suryodaya Precision Components Pvt. Ltd.\nBill To: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nGSTIN: SYN-GST-0042\nDescription: CNC machined mounting brackets — 500 units\nSubtotal: INR 41,000\nTax: INR 7,380\nTotal: INR 48,380\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Blurred Valid Until on safety certificate → ABSTAIN",
+      "category": "abstain",
+      "description": "Safety certificate Valid Until reads [blurred]; everything else is clean.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "ABSTAIN",
+        "reason_codes": [
+          "UNREADABLE_VALID_UNTIL"
+        ],
+        "rationale": "The expiry value is unreadable; the engine does not guess and refers the case to a human reviewer (confidence 0)."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: [blurred]\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Illegible undertaking signature → ABSTAIN",
+      "category": "abstain",
+      "description": "Undertaking Signature reads '[illegible — ink smudged]'.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "ABSTAIN",
+        "reason_codes": [
+          "ILLEGIBLE_SIGNATURE"
+        ],
+        "rationale": "We cannot tell whether the undertaking is signed; guessing 'signed' would be a silent error, so the case abstains."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: [illegible — ink smudged]\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Occluded coverage limit on COI → ABSTAIN",
+      "category": "abstain",
+      "description": "COI Coverage Limit reads 'USD [obscured by ink stamp]'.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "ABSTAIN",
+        "reason_codes": [
+          "UNREADABLE_COVERAGE_LIMIT"
+        ],
+        "rationale": "Coverage limit is masked by an ink stamp; cannot confirm it meets USD 1,000,000 → human review."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD [obscured by ink stamp]\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Low OCR confidence on Valid Until (0.62 < 0.80) → ABSTAIN",
+      "category": "abstain",
+      "description": "Safety certificate Valid Until reads '2027-06-30 (OCR confidence: 0.62)'.",
+      "as_of": "2026-12-20",
+      "expected": {
+        "decision": "ABSTAIN",
+        "reason_codes": [
+          "LOW_CONFIDENCE_VALID_UNTIL"
+        ],
+        "rationale": "Confidence 0.62 is below the 0.80 acceptance threshold, so the value is not trusted for an automated decision."
+      },
+      "documents": [
+        {
+          "name": "Business Registration Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUDYAM REGISTRATION CERTIFICATE\nIssued by: National Facilitation Centre for Micro and Small Enterprises (fictional sample authority)\n\nRegistration No.: UDYAM-MH-00-000417\nEnterprise Name: Suryodaya Precision Components Pvt. Ltd.\nType of Enterprise: Private Limited Company\nDate of Registration: 2024-04-12\nMajor Activity: Manufacturing — Precision Machined Components\nRegistered Office: Plot 14, Synthetic Industrial Estate, Pune, Maharashtra (fictional address)\nCertificate Status: Active\nAuthorised Signatory: R. Deshmukh, Deputy Director (sample authority)\n"
+        },
+        {
+          "name": "Occupational Safety Certificate",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nOCCUPATIONAL SAFETY & HEALTH COMPLIANCE CERTIFICATE\nCertification Body: Deccan Assurance Services (fictional sample body)\n\nCertificate No.: SAFE-2026-0417\nIssued To: Suryodaya Precision Components Pvt. Ltd.\nStandard: ISO 45001:2018 — Occupational Health and Safety Management Systems\nValid From: 2026-01-15\nValid Until: 2027-06-30 (OCR confidence: 0.62)\nCertificate Status: Valid\nAuthorised Signatory: M. Iyer, Lead Auditor\n"
+        },
+        {
+          "name": "Certificate of Insurance (COI)",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nCERTIFICATE OF INSURANCE — COMMERCIAL GENERAL LIABILITY\n\nPolicy No.: CGL-SYN-2026-880417\nInsurer: Kaveri General Insurance Co. (fictional sample insurer)\nInsured: Suryodaya Precision Components Pvt. Ltd.\nPolicy Start: 2026-04-01\nPolicy End: 2027-03-31\nCoverage Limit: USD 2,000,000\nPer-Occurrence Deductible: USD 5,000\nCertificate Holder: Patram Demo Manufacturing Ltd. (fictional sample buyer)\nPolicy Status: In Force\n"
+        },
+        {
+          "name": "Undertaking / Self-Declaration",
+          "text": "[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]\n\nUNDERTAKING AND SELF-DECLARATION OF COMPLIANCE\nTo: Procurement Department, Patram Demo Manufacturing Ltd. (fictional sample buyer)\n\nWe, on behalf of Suryodaya Precision Components Pvt. Ltd., hereby declare that all information and compliance documents submitted with this application are true, complete and valid.\n1. We will maintain valid occupational safety certification for the duration of the engagement.\n2. We will notify the buyer at least 30 days before any certificate expiry.\n3. No child or forced labour is used in our operations.\n\nDeclarant Entity: Suryodaya Precision Components Pvt. Ltd.\nAuthorised Signatory: Ananya Kulkarni, Director\nSignature: /s/ Ananya Kulkarni\nDate: 2026-12-01\n"
+        }
+      ]
+    }
+  ]
+}

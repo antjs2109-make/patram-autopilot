@@ -1,0 +1,49 @@
+{
+  "playbook_id": "vendor-compliance",
+  "as_of": "2026-12-20",
+  "documents": [
+    {
+      "name": "Business Registration (JSON)",
+      "type": "business_registration",
+      "fields": {
+        "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+        "registration_no": "UDYAM-MH-00-000417",
+        "registered_on": "2024-04-12",
+        "certificate_status": "Active"
+      }
+    },
+    {
+      "name": "Safety Certificate (JSON)",
+      "type": "safety_certificate",
+      "fields": {
+        "certificate_no": "SAFE-2026-0417",
+        "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+        "valid_from": "2026-01-15",
+        "valid_until": "2027-06-30",
+        "standard": "ISO 45001:2018"
+      }
+    },
+    {
+      "name": "Insurance COI (JSON)",
+      "type": "insurance_coi",
+      "fields": {
+        "policy_no": "CGL-SYN-2026-880417",
+        "insurer": "Kaveri General Insurance Co. (fictional)",
+        "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+        "valid_from": "2026-04-01",
+        "valid_until": "2027-03-31",
+        "coverage_limit": "USD 1,000,000"
+      }
+    },
+    {
+      "name": "Undertaking (JSON)",
+      "type": "undertaking",
+      "fields": {
+        "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+        "signatory": "Ananya Kulkarni, Director",
+        "signed": true,
+        "date_signed": "2026-12-01"
+      }
+    }
+  ]
+}

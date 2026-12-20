@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Paperwork Autopilot · Patram Innovision · Track 1</title>
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▣</span>
+      <div>
+        <div class="brand-name">Paperwork Autopilot</div>
+        <div class="brand-sub">Patram Innovision Hackathon · Track 1 — Paperwork on autopilot</div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab active" data-tab="intake" data-testid="tab-intake" type="button">Intake</button>
+      <button class="tab" data-tab="case" data-testid="tab-case" type="button">Case Review</button>
+      <button class="tab" data-tab="cases" data-testid="tab-cases" type="button">Cases <span id="cases-count" class="count">0</span></button>
+      <button class="tab" data-tab="eval" data-testid="tab-eval" type="button">Evaluation · 15 cases</button>
+    </nav>
+    <div class="mode-pill" id="mode-pill" data-testid="mode-pill">keyless · deterministic</div>
+  </header>
+
+  <main>
+    <section id="view-intake" class="view">
+      <div class="hero">
+        <h1>Paperwork on autopilot</h1>
+        <p>Classify → Extract → Validate → Auto-fill → Human review.
+           Deterministic by default — no API key needed. Unreadable or low-confidence values are
+           <strong>never guessed</strong>: the case is routed to a person with a reason code.</p>
+      </div>
+
+      <h2 class="section-title">1 · One-click seed packs <span class="hint">100% synthetic documents · check date 2026-12-20</span></h2>
+      <div class="seed-grid" id="seed-grid" data-testid="seed-grid"></div>
+
+      <h2 class="section-title">2 · Or paste a document / JSON pack</h2>
+      <div class="panel intake-panel">
+        <div class="row wrap">
+          <label for="playbook-select">Playbook</label>
+          <select id="playbook-select" data-testid="playbook-select"></select>
+          <button id="load-json-sample" class="btn ghost" type="button" data-testid="load-json-sample">Load JSON sample</button>
+          <a class="btn ghost" href="/docs" target="_blank" rel="noopener">API docs</a>
+        </div>
+        <textarea id="raw-input" data-testid="raw-input" rows="11" spellcheck="false"
+          placeholder='Paste the text of one document ("Label: value" lines) OR a JSON pack: {"playbook_id":"vendor-compliance","documents":[{"name":"...","text":"..."}]}'></textarea>
+        <div class="row between wrap">
+          <span class="hint">Plain text becomes one document; a JSON object with "documents" runs the whole pack. JSON documents may use "fields" for structured values.</span>
+          <button id="raw-run" class="btn primary" type="button" data-testid="raw-run">Run pipeline</button>
+        </div>
+        <div id="raw-error" class="error" data-testid="raw-error" hidden></div>
+      </div>
+    </section>
+
+    <section id="view-case" class="view" hidden>
+      <div id="case-empty" class="empty">Run a seed pack or paste a document, and the pipeline result appears here.</div>
+      <div id="case-root"></div>
+    </section>
+
+    <section id="view-cases" class="view" hidden>
+      <h1>Processed cases</h1>
+      <p class="lead">Every run is kept for this session with its machine result and human-review record.</p>
+      <div id="cases-list" data-testid="cases-list"></div>
+    </section>
+
+    <section id="view-eval" class="view" hidden>
+      <h1>Evaluation — 15 synthetic test cases</h1>
+      <p class="lead">5 PASS · 6 FAIL · 4 ABSTAIN — expected outcomes were written before running
+        (<code>data/test-cases.json</code>). A case passes only when both the decision and the exact
+        set of reason codes match the pre-written expectation.</p>
+      <div class="row wrap">
+        <button id="run-eval" class="btn primary" type="button" data-testid="run-eval">Run 15 test cases</button>
+        <span id="eval-summary" class="eval-summary" data-testid="eval-summary"></span>
+      </div>
+      <div id="eval-root" data-testid="eval-root"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+{
+  "note": "Synthetic test-case PDFs for the BharatGen Playground run. 1 document per PDF, 1 page. Check date 2026-12-20.",
+  "generated_by": "scripts/export_pdfs.py",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Clean baseline — all four documents valid",
+      "category": "clean",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "files": [
+        "TC-01/01_business_registration_certificate.pdf",
+        "TC-01/02_occupational_safety_certificate.pdf",
+        "TC-01/03_certificate_of_insurance_coi.pdf",
+        "TC-01/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Boundary — certificate valid on the check date (inclusive)",
+      "category": "boundary",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "files": [
+        "TC-02/01_business_registration_certificate.pdf",
+        "TC-02/02_occupational_safety_certificate.pdf",
+        "TC-02/03_certificate_of_insurance_coi.pdf",
+        "TC-02/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Entity name cosmetic variants (Pvt. Ltd. / Private Limited)",
+      "category": "clean",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "files": [
+        "TC-03/01_business_registration_certificate.pdf",
+        "TC-03/02_occupational_safety_certificate.pdf",
+        "TC-03/03_certificate_of_insurance_coi.pdf",
+        "TC-03/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Minimum coverage boundary + extra covering letter",
+      "category": "boundary",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "files": [
+        "TC-04/01_business_registration_certificate.pdf",
+        "TC-04/02_occupational_safety_certificate.pdf",
+        "TC-04/03_certificate_of_insurance_coi.pdf",
+        "TC-04/04_undertaking_self_declaration.pdf",
+        "TC-04/05_covering_letter.pdf"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Mixed date and money formats",
+      "category": "clean",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "files": [
+        "TC-05/01_business_registration_certificate.pdf",
+        "TC-05/02_occupational_safety_certificate.pdf",
+        "TC-05/03_certificate_of_insurance_coi.pdf",
+        "TC-05/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Expired 1-Day Trap — certificate expired 1 day before check date",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "expected_reason_codes": [
+        "CERT_EXPIRED"
+      ],
+      "files": [
+        "TC-06/01_business_registration_certificate.pdf",
+        "TC-06/02_occupational_safety_certificate.pdf",
+        "TC-06/03_certificate_of_insurance_coi.pdf",
+        "TC-06/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Coverage below minimum — USD 500,000 vs required USD 1,000,000",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "expected_reason_codes": [
+        "COVERAGE_BELOW_MINIMUM"
+      ],
+      "files": [
+        "TC-07/01_business_registration_certificate.pdf",
+        "TC-07/02_occupational_safety_certificate.pdf",
+        "TC-07/03_certificate_of_insurance_coi.pdf",
+        "TC-07/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Cross-document entity mismatch ('Component' vs 'Components')",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "expected_reason_codes": [
+        "ENTITY_NAME_MISMATCH"
+      ],
+      "files": [
+        "TC-08/01_business_registration_certificate.pdf",
+        "TC-08/02_occupational_safety_certificate.pdf",
+        "TC-08/03_certificate_of_insurance_coi.pdf",
+        "TC-08/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Missing signature — undertaking signature line blank",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "expected_reason_codes": [
+        "MISSING_SIGNATURE"
+      ],
+      "files": [
+        "TC-09/01_business_registration_certificate.pdf",
+        "TC-09/02_occupational_safety_certificate.pdf",
+        "TC-09/03_certificate_of_insurance_coi.pdf",
+        "TC-09/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Missing required document — undertaking not submitted",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "expected_reason_codes": [
+        "MISSING_DOCUMENT"
+      ],
+      "files": [
+        "TC-10/01_business_registration_certificate.pdf",
+        "TC-10/02_occupational_safety_certificate.pdf",
+        "TC-10/03_certificate_of_insurance_coi.pdf"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Wrong document — tax invoice uploaded instead of safety certificate",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "expected_reason_codes": [
+        "MISSING_DOCUMENT",
+        "WRONG_DOCUMENT"
+      ],
+      "files": [
+        "TC-11/01_business_registration_certificate.pdf",
+        "TC-11/02_tax_invoice.pdf",
+        "TC-11/03_certificate_of_insurance_coi.pdf",
+        "TC-11/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Blurred Valid Until on safety certificate → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "expected_reason_codes": [
+        "UNREADABLE_VALID_UNTIL"
+      ],
+      "files": [
+        "TC-12/01_business_registration_certificate.pdf",
+        "TC-12/02_occupational_safety_certificate.pdf",
+        "TC-12/03_certificate_of_insurance_coi.pdf",
+        "TC-12/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Illegible undertaking signature → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "expected_reason_codes": [
+        "ILLEGIBLE_SIGNATURE"
+      ],
+      "files": [
+        "TC-13/01_business_registration_certificate.pdf",
+        "TC-13/02_occupational_safety_certificate.pdf",
+        "TC-13/03_certificate_of_insurance_coi.pdf",
+        "TC-13/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Occluded coverage limit on COI → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "expected_reason_codes": [
+        "UNREADABLE_COVERAGE_LIMIT"
+      ],
+      "files": [
+        "TC-14/01_business_registration_certificate.pdf",
+        "TC-14/02_occupational_safety_certificate.pdf",
+        "TC-14/03_certificate_of_insurance_coi.pdf",
+        "TC-14/04_undertaking_self_declaration.pdf"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "Low OCR confidence on Valid Until (0.62 < 0.80) → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "expected_reason_codes": [
+        "LOW_CONFIDENCE_VALID_UNTIL"
+      ],
+      "files": [
+        "TC-15/01_business_registration_certificate.pdf",
+        "TC-15/02_occupational_safety_certificate.pdf",
+        "TC-15/03_certificate_of_insurance_coi.pdf",
+        "TC-15/04_undertaking_self_declaration.pdf"
+      ]
+    }
+  ]
+}

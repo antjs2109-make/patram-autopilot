@@ -1,0 +1,370 @@
+{
+  "suite": "patram-track1-vendor-compliance",
+  "version": "1.0",
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "decision_accuracy": 1.0,
+  "code_exact_match": 1.0,
+  "all_ok": true,
+  "distribution_expected": {
+    "PASS": 5,
+    "FAIL": 6,
+    "ABSTAIN": 4
+  },
+  "distribution_actual": {
+    "PASS": 5,
+    "FAIL": 6,
+    "ABSTAIN": 4
+  },
+  "class_breakdown": {
+    "PASS": {
+      "total": 5,
+      "correct": 5
+    },
+    "FAIL": {
+      "total": 6,
+      "correct": 6
+    },
+    "ABSTAIN": {
+      "total": 4,
+      "correct": 4
+    }
+  },
+  "rows": [
+    {
+      "id": "TC-01",
+      "title": "Clean baseline — all four documents valid",
+      "category": "clean",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "actual_decision": "PASS",
+      "decision_match": true,
+      "expected_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 8,
+      "checks_failed": 0,
+      "checks_abstained": 0,
+      "summary": "PASS — all 8 checks passed (0 failed, 0 referred). Pack is cleared for auto-approval."
+    },
+    {
+      "id": "TC-02",
+      "title": "Boundary — certificate valid on the check date (inclusive)",
+      "category": "boundary",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "actual_decision": "PASS",
+      "decision_match": true,
+      "expected_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 8,
+      "checks_failed": 0,
+      "checks_abstained": 0,
+      "summary": "PASS — all 8 checks passed (0 failed, 0 referred). Pack is cleared for auto-approval."
+    },
+    {
+      "id": "TC-03",
+      "title": "Entity name cosmetic variants (Pvt. Ltd. / Private Limited)",
+      "category": "clean",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "actual_decision": "PASS",
+      "decision_match": true,
+      "expected_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 8,
+      "checks_failed": 0,
+      "checks_abstained": 0,
+      "summary": "PASS — all 8 checks passed (0 failed, 0 referred). Pack is cleared for auto-approval."
+    },
+    {
+      "id": "TC-04",
+      "title": "Minimum coverage boundary + extra covering letter",
+      "category": "boundary",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "actual_decision": "PASS",
+      "decision_match": true,
+      "expected_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 8,
+      "checks_failed": 0,
+      "checks_abstained": 0,
+      "summary": "PASS — all 8 checks passed (0 failed, 0 referred). Pack is cleared for auto-approval."
+    },
+    {
+      "id": "TC-05",
+      "title": "Mixed date and money formats",
+      "category": "clean",
+      "as_of": "2026-12-20",
+      "expected_decision": "PASS",
+      "actual_decision": "PASS",
+      "decision_match": true,
+      "expected_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "actual_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 8,
+      "checks_failed": 0,
+      "checks_abstained": 0,
+      "summary": "PASS — all 8 checks passed (0 failed, 0 referred). Pack is cleared for auto-approval."
+    },
+    {
+      "id": "TC-06",
+      "title": "Expired 1-Day Trap — certificate expired 1 day before check date",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "actual_decision": "FAIL",
+      "decision_match": true,
+      "expected_codes": [
+        "CERT_EXPIRED"
+      ],
+      "actual_codes": [
+        "CERT_EXPIRED"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 1,
+      "checks_abstained": 0,
+      "summary": "FAIL — 1 blocking issue(s): CERT_EXPIRED. Safety certificate Valid Until is 2026-12-19 — EXPIRED 1 day(s) before check date 2026-12-20."
+    },
+    {
+      "id": "TC-07",
+      "title": "Coverage below minimum — USD 500,000 vs required USD 1,000,000",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "actual_decision": "FAIL",
+      "decision_match": true,
+      "expected_codes": [
+        "COVERAGE_BELOW_MINIMUM"
+      ],
+      "actual_codes": [
+        "COVERAGE_BELOW_MINIMUM"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 1,
+      "checks_abstained": 0,
+      "summary": "FAIL — 1 blocking issue(s): COVERAGE_BELOW_MINIMUM. Coverage limit $500,000 is below the required minimum USD 1,000,000 (shortfall USD 500,000)."
+    },
+    {
+      "id": "TC-08",
+      "title": "Cross-document entity mismatch ('Component' vs 'Components')",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "actual_decision": "FAIL",
+      "decision_match": true,
+      "expected_codes": [
+        "ENTITY_NAME_MISMATCH"
+      ],
+      "actual_codes": [
+        "ENTITY_NAME_MISMATCH"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 1,
+      "checks_abstained": 0,
+      "summary": "FAIL — 1 blocking issue(s): ENTITY_NAME_MISMATCH. Entity name mismatch: expected 'Suryodaya Precision Components Pvt. Ltd' (from Business Registration Certificate), found Certificate of Insurance (COI) = 'Suryodaya Precision Component Pvt. Ltd'."
+    },
+    {
+      "id": "TC-09",
+      "title": "Missing signature — undertaking signature line blank",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "actual_decision": "FAIL",
+      "decision_match": true,
+      "expected_codes": [
+        "MISSING_SIGNATURE"
+      ],
+      "actual_codes": [
+        "MISSING_SIGNATURE"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 1,
+      "checks_abstained": 0,
+      "summary": "FAIL — 1 blocking issue(s): MISSING_SIGNATURE. The undertaking is unsigned (signature line is blank or missing)."
+    },
+    {
+      "id": "TC-10",
+      "title": "Missing required document — undertaking not submitted",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "actual_decision": "FAIL",
+      "decision_match": true,
+      "expected_codes": [
+        "MISSING_DOCUMENT"
+      ],
+      "actual_codes": [
+        "MISSING_DOCUMENT"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 6,
+      "checks_failed": 1,
+      "checks_abstained": 0,
+      "summary": "FAIL — 1 blocking issue(s): MISSING_DOCUMENT. Missing required document(s): Undertaking / Self-Declaration."
+    },
+    {
+      "id": "TC-11",
+      "title": "Wrong document — tax invoice uploaded instead of safety certificate",
+      "category": "trap",
+      "as_of": "2026-12-20",
+      "expected_decision": "FAIL",
+      "actual_decision": "FAIL",
+      "decision_match": true,
+      "expected_codes": [
+        "MISSING_DOCUMENT",
+        "WRONG_DOCUMENT"
+      ],
+      "actual_codes": [
+        "MISSING_DOCUMENT",
+        "WRONG_DOCUMENT"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 5,
+      "checks_failed": 2,
+      "checks_abstained": 0,
+      "summary": "FAIL — 2 blocking issue(s): MISSING_DOCUMENT (+1 more). Missing required document(s): Occupational Safety Certificate."
+    },
+    {
+      "id": "TC-12",
+      "title": "Blurred Valid Until on safety certificate → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "actual_decision": "ABSTAIN",
+      "decision_match": true,
+      "expected_codes": [
+        "UNREADABLE_VALID_UNTIL"
+      ],
+      "actual_codes": [
+        "UNREADABLE_VALID_UNTIL"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 0,
+      "checks_abstained": 1,
+      "summary": "ABSTAIN — 1 item(s) could not be confirmed from the scan; referred to a human reviewer. Safety certificate Valid Until is unreadable in the scan (blurred/occluded) — value not guessed; refer to a human reviewer."
+    },
+    {
+      "id": "TC-13",
+      "title": "Illegible undertaking signature → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "actual_decision": "ABSTAIN",
+      "decision_match": true,
+      "expected_codes": [
+        "ILLEGIBLE_SIGNATURE"
+      ],
+      "actual_codes": [
+        "ILLEGIBLE_SIGNATURE"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 0,
+      "checks_abstained": 1,
+      "summary": "ABSTAIN — 1 item(s) could not be confirmed from the scan; referred to a human reviewer. The signature area on the undertaking is illegible — cannot confirm it is signed; refer to a human reviewer."
+    },
+    {
+      "id": "TC-14",
+      "title": "Occluded coverage limit on COI → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "actual_decision": "ABSTAIN",
+      "decision_match": true,
+      "expected_codes": [
+        "UNREADABLE_COVERAGE_LIMIT"
+      ],
+      "actual_codes": [
+        "UNREADABLE_COVERAGE_LIMIT"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 0,
+      "checks_abstained": 1,
+      "summary": "ABSTAIN — 1 item(s) could not be confirmed from the scan; referred to a human reviewer. Certificate of insurance Coverage Limit is unreadable in the scan (blurred/occluded) — value not guessed; refer to a human reviewer."
+    },
+    {
+      "id": "TC-15",
+      "title": "Low OCR confidence on Valid Until (0.62 < 0.80) → ABSTAIN",
+      "category": "abstain",
+      "as_of": "2026-12-20",
+      "expected_decision": "ABSTAIN",
+      "actual_decision": "ABSTAIN",
+      "decision_match": true,
+      "expected_codes": [
+        "LOW_CONFIDENCE_VALID_UNTIL"
+      ],
+      "actual_codes": [
+        "LOW_CONFIDENCE_VALID_UNTIL"
+      ],
+      "codes_match": true,
+      "ok": true,
+      "checks_run": 8,
+      "checks_passed": 7,
+      "checks_failed": 0,
+      "checks_abstained": 1,
+      "summary": "ABSTAIN — 1 item(s) could not be confirmed from the scan; referred to a human reviewer. Safety certificate Valid Until was read with low OCR confidence (0.62 < 0.80) — referred to a human reviewer."
+    }
+  ],
+  "generated_at": "2026-12-21T00:20:03+09:00"
+}
