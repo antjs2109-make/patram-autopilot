@@ -107,7 +107,9 @@ document text / JSON pack
 - Representative traps: **Expired 1-Day Trap** (TC-06), **Coverage below minimum** (TC-07), **Cross-document name mismatch** with one missing letter (TC-08), **Wrong document** = tax invoice instead of safety certificate (TC-11), **Blurred / illegible / occluded** (TC-12–14), **low OCR confidence 0.62** (TC-15).
 - Reproduce: `python3 scripts/run_eval.py` → prints the table, writes `results/eval_report.json` and `docs/RESULTS.md`; in the UI: **Evaluation · 15 cases → Run 15 test cases**; API: `POST /api/eval/run`.
 
-## Verification (executed 2026-12-20, local)
+## Verification (executed 2026-12-20, re-run 2026-12-22, local)
+
+> Re-run on 2026-12-22 23:26 KST just before the deadline check: `pytest tests -q` → **97 passed** (incl. the Playwright E2E), `scripts/run_eval.py` → **15/15 exact match**, `scripts/secret_scan.py` → **43 files / 13 rules / 0 findings**, `compileall` → OK, 60 PDFs in 15 case folders.
 
 | Check | Command | Result |
 |---|---|---|
@@ -175,9 +177,13 @@ work/patram-autopilot/
 └── var/            runtime audit log (gitignored)
 ```
 
-## Official requirements check (verified 2026-12-20 on bharatgen.hackerearth.com + HackerEarth event page)
+## Official requirements check (verified 2026-12-20, re-verified 2026-12-22 on bharatgen.hackerearth.com + the live HackerEarth event page)
 
 - **Track 1 = BharatGen Playground, no code.** Patram blocks (`Classify, Split, Extract, Parse, Chat, Section`) read the documents; `Check` rules compare what they found; `Review` steps bring in a person; branches route each case. ≥15 test cases from synthetic/public documents with **expected outcomes written down before running**; a results table, a ≤3-min video and a ≤2-page write-up. New accounts get 1,000 credits (model step 5, Check/Review free, up to 8 pages per step); workflows are saved only in the browser → **Download JSON**. Never upload real Aadhaar/PAN/bank/medical records.
+- **Credits (new, 2026-12-22).** The event page adds: "Track 1 applicants get 10,000 credits and they can request for more also" — arranged through the application team (so the 15-case run is far inside the budget).
+- **Deadline and team size (2026-12-22).** Hackathon 18–28 Dec 2026; submission closes **28 Dec 2026 23:59 IST = 29 Dec 2026 03:29 KST** (the HackerEarth page header shows "Dec 18 – Dec 29, 2026 · 11:30 PM – 3:29 AM · Asia/Seoul"). Team size **1–4**; free entry. At check time the page showed **395 registrations / 375 teams** (12-20 note said ~67–71 teams).
+- **Eligibility (2026-12-22).** "Everyone welcome. Beginners included." Neither the event page nor its T&C tab states a country, residency or KYC restriction. The rubric does require "a real user and a real process in India" (Problem and impact, 15 pts) — our UDYAM-registered Pune MSME vendor scenario is built for that. Overseas prize payment terms are not stated on the page → confirm with HackerEarth support (HackerEarth Support) or at registration before counting on the prize.
+- **Prize display discrepancy (2026-12-22).** bharatgen.hackerearth.com (and its FAQ) states **₹2,00,000**: ₹1,00,000 grand winner + Top 5 most innovative ₹10,000 each + Top 5 most well executed ₹10,000 each. The HackerEarth event page's Prizes block reads "Total ₹600,000" with three headline amounts (₹1,00,000 / ₹50,000 / ₹50,000) — template-style text that contradicts the FAQ. Plan on ₹2,00,000.
 - **Rubric (100):** Evaluation quality 25 · Results 25 · Use of Patram 1.5 20 · Problem and impact 15 · Demo and documentation 15. "Patram must do the document reading"; organisers re-run evaluations/workflow test cases; non-reproducible results get no Results points.
 - This repository is the **local, deterministic reference implementation + the 15-case evidence pack** for that workflow. The Playground workflow JSON itself still has to be built in the (login-gated) Playground from the blueprint: **`docs/PATRAM_PLAYGROUND_BLUEPRINT.md`**.
 
@@ -186,7 +192,7 @@ work/patram-autopilot/
 1. **BharatGen Playground** account (or login) → build the workflow from `docs/PATRAM_PLAYGROUND_BLUEPRINT.md` with Patram 1.5 blocks → run the 15 cases → **Download / Copy as JSON** → save as `workflow/patram_workflow.json`.
 2. **3-minute demo video** (script in `docs/SUBMISSION.md`, section "Demo video script").
 3. **2-page write-up** (draft in `docs/SUBMISSION.md`, section "Write-up (≤ 2 pages)").
-4. **HackerEarth registration & submission** for `he-bharatgen-patram-2026` (deadline 2026-12-28) — workflow JSON, ≥15 test cases + results table, video, write-up. Also confirm overseas prize payment details.
+4. **HackerEarth registration & submission** for `he-bharatgen-patram-2026` (closes 2026-12-28 23:59 IST = 2026-12-29 03:29 KST; team 1–4; free) — workflow JSON, ≥15 test cases + results table, video, write-up (`docs/Patram_Track1_Writeup.pdf`). Also confirm overseas prize payment details with HackerEarth support.
 5. Optional: public GitHub push / hosted demo (explicitly **not** done: no external deployment, no account signup, no submission).
 
 ## Known limitations (honest notes)

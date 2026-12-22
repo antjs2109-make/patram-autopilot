@@ -42,7 +42,7 @@ Upload scanned compliant pack (1 PDF, 4 pages)        [Test suite: data/test-pdf
 **Playground limits to plan for** (from the Track 1 brief, 2026-12-20): new accounts get **1,000 credits**; a workflow step that calls the
 model costs **5**, Check and Review are **free**; each step reads up to **8 pages**; workflows are saved only in the browser → **Download often**.
 An estimated 4 model steps per pack (Classify + Extract/Parse for 4 pages ≈ 20 credits) → 15 cases ≈ 300 credits, comfortably inside 1,000.
-Track 1 applicants can request up to 10,000 credits. **Never upload real Aadhaar, PAN, bank or medical records** — every document in
+Track 1 applicants can get **10,000 credits** (and request more) through the application team — event page note, re-checked 2026-12-22: "We can talk to Application team and make sure track 1 applicants get 10,000 credits and they can request for more also". **Never upload real Aadhaar, PAN, bank or medical records** — every document in
 `data/test-pdfs/` carries `[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]`.
 
 ---
@@ -207,5 +207,5 @@ Missing/unreadable values render as `— (missing)` or `(unreadable — not gues
 - [ ] Run all 15 cases on the exported PDFs; record actual vs expected (target: 15/15 as in the reference run).
 - [ ] **Download / Share → Copy as JSON** → save as `workflow/patram_workflow.json` and commit (with the results table in `docs/RESULTS_PLAYGROUND.md`).
 - [ ] Re-record the 3-minute demo video showing the Playground workflow on 3 representative cases (clean / expired 1-day / blurred) if the submission asks for the Playground UI; the local prototype demo script is in `docs/SUBMISSION.md`.
-- [ ] Export `docs/SUBMISSION.md` section 8 to a 2-page PDF.
-- [ ] Register and submit on HackerEarth (`he-bharatgen-patram-2026`, deadline 2026-12-28) — **needs 문규님 approval**.
+- [ ] Export `docs/SUBMISSION.md` section 8 to a 2-page PDF — done: `docs/Patram_Track1_Writeup.pdf` (`python3 scripts/export_writeup_pdf.py`).
+- [ ] Register and submit on HackerEarth (`he-bharatgen-patram-2026`; closes **2026-12-28 23:59 IST = 2026-12-29 03:29 KST**; team size 1–4; free; no country restriction stated) — **needs 문규님 approval**.
