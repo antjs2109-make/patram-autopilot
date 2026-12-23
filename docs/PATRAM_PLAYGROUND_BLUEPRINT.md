@@ -42,8 +42,10 @@ Upload scanned compliant pack (1 PDF, 4 pages)        [Test suite: data/test-pdf
 **Playground limits to plan for** (from the Track 1 brief, 2026-12-20): new accounts get **1,000 credits**; a workflow step that calls the
 model costs **5**, Check and Review are **free**; each step reads up to **8 pages**; workflows are saved only in the browser → **Download often**.
 An estimated 4 model steps per pack (Classify + Extract/Parse for 4 pages ≈ 20 credits) → 15 cases ≈ 300 credits, comfortably inside 1,000.
-Track 1 applicants can get **10,000 credits** (and request more) through the application team — event page note, re-checked 2026-12-22: "We can talk to Application team and make sure track 1 applicants get 10,000 credits and they can request for more also". **Never upload real Aadhaar, PAN, bank or medical records** — every document in
+Track 1 applicants can get **10,000 credits** (and request more) through the application team — event page note, re-checked 2026-12-22 and 2026-12-23: "We can talk to Application team and make sure track 1 applicants get 10,000 credits and they can request for more also". **Never upload real Aadhaar, PAN, bank or medical records** — every document in
 `data/test-pdfs/` carries `[SYNTHETIC SAMPLE — NOT A REAL DOCUMENT — FOR TESTING ONLY]`.
+
+**Playground sign-in (re-checked 2026-12-23):** `playground.bharatgen.com/vision/studio/build` redirects to a Sign in page — Google or email one-time code; "New here? An account is created automatically"; you must tick "I'm 18 or older" and agree to the Terms of service, "including that what I upload is used to train BharatGen's models". The Playground Terms of Service (v1.0, 25 Nov 2026) give BharatGen a worldwide, perpetual licence to use uploads and answers for training and forbid real ID, bank, medical or confidential documents — upload only the 60 synthetic PDFs here (they are labelled synthetic and contain no real data). One account per person; do not open a second account for credits.
 
 ---
 
@@ -112,7 +114,7 @@ Reason codes are returned verbatim to the reviewer. Reference implementation: `a
 | `R-EXP-02` | `insurance_coi.valid_until ≥ as_of` | `INSURANCE_EXPIRED` | `UNREADABLE_INSURANCE_VALID_UNTIL`, `LOW_CONFIDENCE_INSURANCE_VALID_UNTIL` |
 | `R-COI-01` | parse money → amount; `amount ≥ 1,000,000` and currency USD | `COVERAGE_BELOW_MINIMUM` | `UNREADABLE_COVERAGE_LIMIT`, `LOW_CONFIDENCE_COVERAGE_LIMIT`, `COVERAGE_CURRENCY_REVIEW` |
 | `R-NAME-01` | `norm(entity_name)` equal across all present required docs; `norm`: lowercase, strip punctuation, `private→pvt`, `limited→ltd` | `ENTITY_NAME_MISMATCH` | `UNREADABLE_ENTITY_NAME`, `LOW_CONFIDENCE_ENTITY_NAME` |
-| `R-REG-01` | `registration_no` matches `^UDYAM-[A-Z]{2}-\d{2}-\d{6}$` | `INVALID_REGISTRATION_NO` | `UNREADABLE_REGISTRATION_NO` |
+| `R-REG-01` | `registration_no` matches `^UDYAM-[A-Z]{2}-\d{2}-\d{6}$` | `INVALID_REGISTRATION_NO` | `UNREADABLE_REGISTRATION_NO`, `LOW_CONFIDENCE_REGISTRATION_NO` |
 | `R-SIGN-01` | `undertaking.signed == true` | `MISSING_SIGNATURE` (blank/missing) | `ILLEGIBLE_SIGNATURE`, `LOW_CONFIDENCE_SIGNATURE` |
 
 Field-state mapping: **null because absent on page → FAIL** for required fields; **null because blurred/occluded/illegible → ABSTAIN**;
@@ -202,7 +204,7 @@ Missing/unreadable values render as `— (missing)` or `(unreadable — not gues
 
 ## 5. Definition of done for the Playground build (remaining work)
 
-- [ ] BharatGen Playground account login (1,000 free credits; request 10,000 for Track 1 if needed).
+- [ ] BharatGen Playground login (Google or email one-time code; tick the 18+ / training-terms box; 1,000 free credits; request 10,000 for Track 1 if needed).
 - [ ] Build the 7 blocks above with the 4 document schemas + 8 Check rules + 3 Review branches.
 - [ ] Run all 15 cases on the exported PDFs; record actual vs expected (target: 15/15 as in the reference run).
 - [ ] **Download / Share → Copy as JSON** → save as `workflow/patram_workflow.json` and commit (with the results table in `docs/RESULTS_PLAYGROUND.md`).

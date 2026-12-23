@@ -107,16 +107,17 @@ document text / JSON pack
 - Representative traps: **Expired 1-Day Trap** (TC-06), **Coverage below minimum** (TC-07), **Cross-document name mismatch** with one missing letter (TC-08), **Wrong document** = tax invoice instead of safety certificate (TC-11), **Blurred / illegible / occluded** (TC-12–14), **low OCR confidence 0.62** (TC-15).
 - Reproduce: `python3 scripts/run_eval.py` → prints the table, writes `results/eval_report.json` and `docs/RESULTS.md`; in the UI: **Evaluation · 15 cases → Run 15 test cases**; API: `POST /api/eval/run`.
 
-## Verification (executed 2026-12-20, re-run 2026-12-22, local)
+## Verification (executed 2026-12-20, re-run 2026-12-22 and 2026-12-23, local)
 
-> Re-run on 2026-12-22 23:26 KST just before the deadline check: `pytest tests -q` → **97 passed** (incl. the Playwright E2E), `scripts/run_eval.py` → **15/15 exact match**, `scripts/secret_scan.py` → **43 files / 13 rules / 0 findings**, `compileall` → OK, 60 PDFs in 15 case folders.
+> Re-run during the 2026-12-23 pre-submission audit (23:01–23:15 KST): `pytest tests -q` → **97 passed** (incl. the Playwright E2E; 96 without it), `scripts/run_eval.py` → **15/15 exact match**, `scripts/secret_scan.py` → **43 files / 13 rules / 0 findings**, `compileall` → OK, 60 PDFs in 15 case folders, `scripts/export_writeup_pdf.py` → 1 page. A fresh clone (`git clone` → tests → E2E) and a live API smoke (3 seeds, review corrections re-validating to PASS, eval, JSON pack) also passed.
 
 | Check | Command | Result |
 |---|---|---|
 | Unit + integration + API tests | `python3 -m pytest tests --ignore=tests/test_e2e_playwright.py -q` | **96 passed** |
 | Evaluation (15 synthetic cases) | `python3 scripts/run_eval.py` | **15/15 exact match** (PASS 5 · FAIL 6 · ABSTAIN 4) |
-| Secret / PII scan | `python3 scripts/secret_scan.py` | **PASS — 0 findings** (42 files scanned, 13 rules) |
+| Secret / PII scan | `python3 scripts/secret_scan.py` | **PASS — 0 findings** (43 files scanned, 13 rules) |
 | Synthetic PDF export | `python3 scripts/export_pdfs.py` | **60 PDFs in 15 case folders** + `manifest.json` |
+| Write-up PDF export | `python3 scripts/export_writeup_pdf.py` | **1 page** (≤ 2-page limit), ~598 words |
 | Browser E2E (real uvicorn + Playwright Chromium) | `bash scripts/run_e2e.sh` | **1 passed** — 7 screenshots in `docs/screenshots/` |
 | Full test suite | `python3 -m pytest tests -q` | **97 passed** |
 | Syntax check | `python3 -m compileall -q app scripts tests` | OK |
@@ -170,26 +171,29 @@ work/patram-autopilot/
 ├── README.md  ├── requirements.txt  ├── .gitignore
 ├── app/            main.py · store.py · engine/ (parsers, classify, extract, playbooks, validate, formfill, pipeline, llm, evaluation, models) · static/ (index.html, app.js, styles.css)
 ├── data/           test-cases.json (15) · seeds.json (3) · sample-json-pack.json · test-pdfs/ (60 synthetic PDFs + manifest.json)
-├── docs/           SUBMISSION.md · RESULTS.md · PATRAM_PLAYGROUND_BLUEPRINT.md · screenshots/
+├── docs/           SUBMISSION.md · RESULTS.md · PATRAM_PLAYGROUND_BLUEPRINT.md · Patram_Track1_Writeup.pdf · screenshots/
 ├── results/        eval_report.json
-├── scripts/        build_data.py · export_pdfs.py · run_eval.py · secret_scan.py · run_e2e.sh
+├── scripts/        build_data.py · export_pdfs.py · export_writeup_pdf.py · run_eval.py · secret_scan.py · run_e2e.sh
 ├── tests/          test_parsers · test_extract · test_validate · test_pipeline · test_api · test_secret_scan · test_e2e_playwright
 └── var/            runtime audit log (gitignored)
 ```
 
-## Official requirements check (verified 2026-12-20, re-verified 2026-12-22 on bharatgen.hackerearth.com + the live HackerEarth event page)
+## Official requirements check (verified 2026-12-20, re-verified 2026-12-22 and 2026-12-23 on bharatgen.hackerearth.com + the live HackerEarth event page)
 
 - **Track 1 = BharatGen Playground, no code.** Patram blocks (`Classify, Split, Extract, Parse, Chat, Section`) read the documents; `Check` rules compare what they found; `Review` steps bring in a person; branches route each case. ≥15 test cases from synthetic/public documents with **expected outcomes written down before running**; a results table, a ≤3-min video and a ≤2-page write-up. New accounts get 1,000 credits (model step 5, Check/Review free, up to 8 pages per step); workflows are saved only in the browser → **Download JSON**. Never upload real Aadhaar/PAN/bank/medical records.
 - **Credits (new, 2026-12-22).** The event page adds: "Track 1 applicants get 10,000 credits and they can request for more also" — arranged through the application team (so the 15-case run is far inside the budget).
-- **Deadline and team size (2026-12-22).** Hackathon 18–28 Dec 2026; submission closes **28 Dec 2026 23:59 IST = 29 Dec 2026 03:29 KST** (the HackerEarth page header shows "Dec 18 – Dec 29, 2026 · 11:30 PM – 3:29 AM · Asia/Seoul"). Team size **1–4**; free entry. At check time the page showed **395 registrations / 375 teams** (12-20 note said ~67–71 teams).
-- **Eligibility (2026-12-22).** "Everyone welcome. Beginners included." Neither the event page nor its T&C tab states a country, residency or KYC restriction. The rubric does require "a real user and a real process in India" (Problem and impact, 15 pts) — our UDYAM-registered Pune MSME vendor scenario is built for that. Overseas prize payment terms are not stated on the page → confirm with HackerEarth support (HackerEarth Support) or at registration before counting on the prize.
+- **Deadline and team size (re-checked 2026-12-23).** Hackathon 18–28 Dec 2026; submission closes **28 Dec 2026 23:59 IST = 29 Dec 2026 03:29 KST** (the HackerEarth page header shows "Dec 18 – Dec 29, 2026 · 11:30 PM – 3:29 AM · Asia/Seoul"). Team size **1–4**; free entry. The event page showed **555 registrations / 527 teams** on 2026-12-23 23:03 KST (395 / 375 on 2026-12-22; ~67–71 teams on 12-20). Track wording, deliverables and rubric were unchanged on 12-23.
+- **Eligibility (2026-12-22, re-confirmed 2026-12-23).** "Everyone welcome. Beginners included." Neither the event page nor its T&C tab states a country, residency or KYC restriction. The rubric does require "a real user and a real process in India" (Problem and impact, 15 pts) — our UDYAM-registered Pune MSME vendor scenario is built for that. Overseas prize payment terms are not stated on the page → confirm with HackerEarth support (HackerEarth Support) or at registration before counting on the prize.
+- **AI / data rules (2026-12-23).** "Patram must do the document reading"; other open models may be part of the pipeline. The BharatGen Playground Terms of Service (v1.0, 25 Nov 2026) require you to be 18+, give BharatGen a worldwide, perpetual licence to use uploads and answers to train its models, and forbid real ID, bank, medical or confidential documents — our 60 PDFs are 100% synthetic and marked as such. Playground sign-in is Google or an email one-time code; an account is created automatically on first sign-in. HackerEarth's own Terms of Service also require users to be 18+.
 - **Prize display discrepancy (2026-12-22).** bharatgen.hackerearth.com (and its FAQ) states **₹2,00,000**: ₹1,00,000 grand winner + Top 5 most innovative ₹10,000 each + Top 5 most well executed ₹10,000 each. The HackerEarth event page's Prizes block reads "Total ₹600,000" with three headline amounts (₹1,00,000 / ₹50,000 / ₹50,000) — template-style text that contradicts the FAQ. Plan on ₹2,00,000.
 - **Rubric (100):** Evaluation quality 25 · Results 25 · Use of Patram 1.5 20 · Problem and impact 15 · Demo and documentation 15. "Patram must do the document reading"; organisers re-run evaluations/workflow test cases; non-reproducible results get no Results points.
 - This repository is the **local, deterministic reference implementation + the 15-case evidence pack** for that workflow. The Playground workflow JSON itself still has to be built in the (login-gated) Playground from the blueprint: **`docs/PATRAM_PLAYGROUND_BLUEPRINT.md`**.
 
+<a id="remaining-submission-steps"></a>
+
 ### Remaining submission steps (not done here — need 문규님 approval / account access)
 
-1. **BharatGen Playground** account (or login) → build the workflow from `docs/PATRAM_PLAYGROUND_BLUEPRINT.md` with Patram 1.5 blocks → run the 15 cases → **Download / Copy as JSON** → save as `workflow/patram_workflow.json`.
+1. **BharatGen Playground** account (or login — Google or email one-time code; tick the 18+ / training-terms box) → build the workflow from `docs/PATRAM_PLAYGROUND_BLUEPRINT.md` with Patram 1.5 blocks → run the 15 cases → **Download / Copy as JSON** → save as `workflow/patram_workflow.json`.
 2. **3-minute demo video** (script in `docs/SUBMISSION.md`, section "Demo video script").
 3. **2-page write-up** (draft in `docs/SUBMISSION.md`, section "Write-up (≤ 2 pages)").
 4. **HackerEarth registration & submission** for `he-bharatgen-patram-2026` (closes 2026-12-28 23:59 IST = 2026-12-29 03:29 KST; team 1–4; free) — workflow JSON, ≥15 test cases + results table, video, write-up (`docs/Patram_Track1_Writeup.pdf`). Also confirm overseas prize payment details with HackerEarth support.
@@ -202,4 +206,4 @@ work/patram-autopilot/
 - Cases live in memory for the session; the audit log persists as JSONL under `var/` (gitignored). Restarting the server clears the cases list.
 - Deterministic parsers cover the formats used in the synthetic set; free-form prose or new layouts would need new field aliases or the optional LLM assist.
 - The optional LLM path was verified with mocked responses (unit tests), not against a live provider (no key in this workspace).
-- Playground limits (credits, 8 pages per step, 32k context) are documented, not exercised here.
+- Playground limits (credits, 8 pages per step, 32k context) and the Playground run itself are documented, not exercised here (login-gated; the public sign-in page requires 18+ and consent to uploads being used for model training). Playground outcomes on the 15 synthetic PDFs remain unmeasured.
