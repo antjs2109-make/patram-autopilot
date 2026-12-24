@@ -7,6 +7,7 @@ python3 -m uvicorn app.main:app --port 8787      # → open http://127.0.0.1:878
 ```
 
 > **현황 (문규님 확인용)**: 로컬 프로토타입 `prototype_ready` — 15/15 합성 테스트 케이스 일치, pytest 97건(브라우저 E2E 포함), 시크릿 스캔 0건.
+> **최종 제출팩 (2026-12-25)**: [`docs/SUBMISSION_FINAL.md`](docs/SUBMISSION_FINAL.md) — 오늘 게이트 · 제출물 5종 체크리스트 · HackerEarth 제출 폼 복붙 원고 · Playground 동의·reCAPTCHA 체크리스트.
 > **아직 하지 않은 것 (승인 대기)**: BharatGen Playground 가입·워크플로우 JSON 빌드/Export, HackerEarth 가입, 3분 데모 영상, 2페이지 write-up 제출, 공개 GitHub push·배포. → [Remaining steps](#remaining-submission-steps)
 
 A working prototype for **Track 1: Paperwork on autopilot** of the *Patram Innovision Hackathon by BharatGen*
@@ -171,7 +172,7 @@ work/patram-autopilot/
 ├── README.md  ├── requirements.txt  ├── .gitignore
 ├── app/            main.py · store.py · engine/ (parsers, classify, extract, playbooks, validate, formfill, pipeline, llm, evaluation, models) · static/ (index.html, app.js, styles.css)
 ├── data/           test-cases.json (15) · seeds.json (3) · sample-json-pack.json · test-pdfs/ (60 synthetic PDFs + manifest.json)
-├── docs/           SUBMISSION.md · RESULTS.md · PATRAM_PLAYGROUND_BLUEPRINT.md · Patram_Track1_Writeup.pdf · screenshots/
+├── docs/           SUBMISSION_FINAL.md · SUBMISSION.md · RESULTS.md · PATRAM_PLAYGROUND_BLUEPRINT.md · Patram_Track1_Writeup.pdf · screenshots/
 ├── results/        eval_report.json
 ├── scripts/        build_data.py · export_pdfs.py · export_writeup_pdf.py · run_eval.py · secret_scan.py · run_e2e.sh
 ├── tests/          test_parsers · test_extract · test_validate · test_pipeline · test_api · test_secret_scan · test_e2e_playwright
