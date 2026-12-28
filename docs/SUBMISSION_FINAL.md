@@ -1,3 +1,5 @@
+> **⏹ 2026-12-28 20:20 KST 제출 완료 — 이 문서의 ⏳ 표시는 12-25 시점 상태입니다.** 실제 제출: HackerEarth Published(팀 63783d3) · Playground 라이브 실행 15/15(`docs/RESULTS_PLAYGROUND.md`) · workflow JSON `playground/patram_workflow.json` · 영상 `playground/Patram_Track1_Demo.mp4` · repo https://github.com/antjs2109-make/patram-autopilot
+
 # 최종 제출팩 — BharatGen Patram Innovision Hackathon · Track 1 「Paperwork on autopilot」 (`he-bharatgen-patram-2026`)
 
 > **프로젝트:** Paperwork Autopilot — *Vendor Compliance & Safety Certificate Gatekeeper* (인도 제조사 벤더의 분기별 안전·보험 증빙 4문서를 Patram 1.5로 읽고 8개 규칙으로 검사해 자동 통과·반려·사람 검토로 보내는 워크플로)
