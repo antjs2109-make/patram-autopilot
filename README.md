@@ -6,9 +6,9 @@ python3 -m pip install -r requirements.txt
 python3 -m uvicorn app.main:app --port 8787      # → open http://127.0.0.1:8787
 ```
 
-> **현황 (문규님 확인용)**: 로컬 프로토타입 `prototype_ready` — 15/15 합성 테스트 케이스 일치, pytest 97건(브라우저 E2E 포함), 시크릿 스캔 0건.
-> **최종 제출팩 (2026-12-25)**: [`docs/SUBMISSION_FINAL.md`](docs/SUBMISSION_FINAL.md) — 오늘 게이트 · 제출물 5종 체크리스트 · HackerEarth 제출 폼 복붙 원고 · Playground 동의·reCAPTCHA 체크리스트.
-> **아직 하지 않은 것 (승인 대기)**: BharatGen Playground 가입·워크플로우 JSON 빌드/Export, HackerEarth 가입, 3분 데모 영상, 2페이지 write-up 제출, 공개 GitHub push·배포. → [Remaining steps](#remaining-submission-steps)
+> **현황 (2026-12-28 갱신)**: **BharatGen Playground 라이브 실행 완료 — 15/15 일치** ([`docs/RESULTS_PLAYGROUND.md`](docs/RESULTS_PLAYGROUND.md)). 워크플로우 JSON [`playground/patram_workflow.json`](playground/patram_workflow.json) · 15개 팩 [`playground/packs/`](playground/packs) · 데모 영상 [`playground/Patram_Track1_Demo.mp4`](playground/Patram_Track1_Demo.mp4) · write-up [`docs/Patram_Track1_Writeup.pdf`](docs/Patram_Track1_Writeup.pdf) (1페이지) · 3분 영상 대본 `docs/SUBMISSION.md` §7.
+> 로컬 참조 엔진: 15/15 합성 테스트 케이스 일치, pytest 96건(비E2E) / 97건(E2E 포함), 시크릿 스캔 53파일 0건.
+> Playground 실행·HackerEarth 제출 기록은 `docs/RESULTS_PLAYGROUND.md` 와 `docs/SUBMISSION.md` §10 체크리스트 참고.
 
 A working prototype for **Track 1: Paperwork on autopilot** of the *Patram Innovision Hackathon by BharatGen*
 (18–28 Dec 2026, HackerEarth, ₹2,00,000 prize pool). Scenario: **Vendor Compliance & Safety Certificate Gatekeeper** —

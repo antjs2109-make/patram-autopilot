@@ -1,0 +1,307 @@
+{
+ "suite": "patram-track1-vendor-compliance",
+ "note": "Synthetic test-case PDFs for the BharatGen Playground run. 1 document per PDF, 1 page. Check date 2026-12-20.",
+ "cases": [
+  {
+   "id": "TC-01",
+   "title": "Clean baseline — all four documents valid",
+   "category": "clean",
+   "as_of": "2026-12-20",
+   "expected_decision": "PASS",
+   "expected_reason_codes": [
+    "ALL_CHECKS_PASSED"
+   ],
+   "pack": "playground/packs/TC-01_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6412,
+   "sha256": "7bfe9e11 7c98c493 f86cac71 2759b2f9 8fe4e550 6d9234e1 bf1ea98b e275c199"
+  },
+  {
+   "id": "TC-02",
+   "title": "Boundary — certificate valid on the check date (inclusive)",
+   "category": "boundary",
+   "as_of": "2026-12-20",
+   "expected_decision": "PASS",
+   "expected_reason_codes": [
+    "ALL_CHECKS_PASSED"
+   ],
+   "pack": "playground/packs/TC-02_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6410,
+   "sha256": "4404ff9d b74b1145 015a38bd 35a2227b 0640da04 6970c9f5 a2ac005d 1dd8a750"
+  },
+  {
+   "id": "TC-03",
+   "title": "Entity name cosmetic variants (Pvt. Ltd. / Private Limited)",
+   "category": "clean",
+   "as_of": "2026-12-20",
+   "expected_decision": "PASS",
+   "expected_reason_codes": [
+    "ALL_CHECKS_PASSED"
+   ],
+   "pack": "playground/packs/TC-03_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6431,
+   "sha256": "e9434c70 9d86db7f 4f515037 29c9b597 50d9fb98 9fe25374 e0b019de 12e22c83"
+  },
+  {
+   "id": "TC-04",
+   "title": "Minimum coverage boundary + extra covering letter",
+   "category": "boundary",
+   "as_of": "2026-12-20",
+   "expected_decision": "PASS",
+   "expected_reason_codes": [
+    "ALL_CHECKS_PASSED"
+   ],
+   "pack": "playground/packs/TC-04_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf",
+    "05_covering_letter.pdf"
+   ],
+   "page_count": 5,
+   "bytes": 7762,
+   "sha256": "e7a5958d 4f58833e d039f120 a3688cee 367f6c13 283fdd4b 3318c597 ca75ee89"
+  },
+  {
+   "id": "TC-05",
+   "title": "Mixed date and money formats",
+   "category": "clean",
+   "as_of": "2026-12-20",
+   "expected_decision": "PASS",
+   "expected_reason_codes": [
+    "ALL_CHECKS_PASSED"
+   ],
+   "pack": "playground/packs/TC-05_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6434,
+   "sha256": "26de6a0a 6d3d15f0 90a2abc0 bc331ae0 878d52de 5980cbde 6efb3be6 80e6cfd6"
+  },
+  {
+   "id": "TC-06",
+   "title": "Expired 1-Day Trap — certificate expired 1 day before check date",
+   "category": "trap",
+   "as_of": "2026-12-20",
+   "expected_decision": "FAIL",
+   "expected_reason_codes": [
+    "CERT_EXPIRED"
+   ],
+   "pack": "playground/packs/TC-06_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6411,
+   "sha256": "fefb3154 0fdd6a25 8ff4a580 ba5a4455 980611f9 640b686b 9dd6b1ad cc7aeea4"
+  },
+  {
+   "id": "TC-07",
+   "title": "Coverage below minimum — USD 500,000 vs required USD 1,000,000",
+   "category": "trap",
+   "as_of": "2026-12-20",
+   "expected_decision": "FAIL",
+   "expected_reason_codes": [
+    "COVERAGE_BELOW_MINIMUM"
+   ],
+   "pack": "playground/packs/TC-07_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6411,
+   "sha256": "2f7401ee 8156a896 b1de802f 74632c9a 63ac1402 ac112576 5f792afd 60dce9d8"
+  },
+  {
+   "id": "TC-08",
+   "title": "Cross-document entity mismatch ('Component' vs 'Components')",
+   "category": "trap",
+   "as_of": "2026-12-20",
+   "expected_decision": "FAIL",
+   "expected_reason_codes": [
+    "ENTITY_NAME_MISMATCH"
+   ],
+   "pack": "playground/packs/TC-08_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6412,
+   "sha256": "14d76fa6 ebf7a50b cbbcff5a 278e011a 7b72044a f36cd10b 0eead889 eaf9bdcc"
+  },
+  {
+   "id": "TC-09",
+   "title": "Missing signature — undertaking signature line blank",
+   "category": "trap",
+   "as_of": "2026-12-20",
+   "expected_decision": "FAIL",
+   "expected_reason_codes": [
+    "MISSING_SIGNATURE"
+   ],
+   "pack": "playground/packs/TC-09_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6431,
+   "sha256": "6f07d51c c623ef84 cad31ceb 21ad080c 9f9a63c9 e8dd36ca 881463c2 a04effb2"
+  },
+  {
+   "id": "TC-10",
+   "title": "Missing required document — undertaking not submitted",
+   "category": "trap",
+   "as_of": "2026-12-20",
+   "expected_decision": "FAIL",
+   "expected_reason_codes": [
+    "MISSING_DOCUMENT"
+   ],
+   "pack": "playground/packs/TC-10_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf"
+   ],
+   "page_count": 3,
+   "bytes": 4792,
+   "sha256": "72c4fdf5 bf8259f9 afda41f1 9f44e35a 0b6f560b 5979618a c459e5ec 4513eabc"
+  },
+  {
+   "id": "TC-11",
+   "title": "Wrong document — tax invoice uploaded instead of safety certificate",
+   "category": "trap",
+   "as_of": "2026-12-20",
+   "expected_decision": "FAIL",
+   "expected_reason_codes": [
+    "MISSING_DOCUMENT",
+    "WRONG_DOCUMENT"
+   ],
+   "pack": "playground/packs/TC-11_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_tax_invoice.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6346,
+   "sha256": "34748d4c ae40deb1 6cfcd1ee bbf50c48 ff789d42 06d8d748 5ec56cdb 1a7d2f40"
+  },
+  {
+   "id": "TC-12",
+   "title": "Blurred Valid Until on safety certificate → ABSTAIN",
+   "category": "abstain",
+   "as_of": "2026-12-20",
+   "expected_decision": "ABSTAIN",
+   "expected_reason_codes": [
+    "UNREADABLE_VALID_UNTIL"
+   ],
+   "pack": "playground/packs/TC-12_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6455,
+   "sha256": "cb719613 90e100c4 d114ddf5 4149d3cc d926bb68 e4e32db6 2763ae63 333e29d7"
+  },
+  {
+   "id": "TC-13",
+   "title": "Illegible undertaking signature → ABSTAIN",
+   "category": "abstain",
+   "as_of": "2026-12-20",
+   "expected_decision": "ABSTAIN",
+   "expected_reason_codes": [
+    "ILLEGIBLE_SIGNATURE"
+   ],
+   "pack": "playground/packs/TC-13_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6457,
+   "sha256": "62ff9606 f8e3ea48 196e6fb8 ef87dccb f2de4154 280df893 16ff0cef 2acaaa41"
+  },
+  {
+   "id": "TC-14",
+   "title": "Occluded coverage limit on COI → ABSTAIN",
+   "category": "abstain",
+   "as_of": "2026-12-20",
+   "expected_decision": "ABSTAIN",
+   "expected_reason_codes": [
+    "UNREADABLE_COVERAGE_LIMIT"
+   ],
+   "pack": "playground/packs/TC-14_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6463,
+   "sha256": "fe4009c0 b53b7536 7e4c3630 628b4242 bd614ccb 66e50657 0962d0ca 83fb63ad"
+  },
+  {
+   "id": "TC-15",
+   "title": "Low OCR confidence on Valid Until (0.62 < 0.80) → ABSTAIN",
+   "category": "abstain",
+   "as_of": "2026-12-20",
+   "expected_decision": "ABSTAIN",
+   "expected_reason_codes": [
+    "LOW_CONFIDENCE_VALID_UNTIL"
+   ],
+   "pack": "playground/packs/TC-15_pack.pdf",
+   "pages": [
+    "01_business_registration_certificate.pdf",
+    "02_occupational_safety_certificate.pdf",
+    "03_certificate_of_insurance_coi.pdf",
+    "04_undertaking_self_declaration.pdf"
+   ],
+   "page_count": 4,
+   "bytes": 6420,
+   "sha256": "83701959 45e94053 ab97e5ed 16c5c919 b2912323 7c82b158 3dfae2aa c2eab553"
+  }
+ ]
+}

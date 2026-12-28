@@ -1,0 +1,16 @@
+case	file	decision	passed	look	failed	expected	match	note
+TC-01	TC-01_pack.pdf	Passes every check	15	0	0	PASS	YES	run3 (fixed workflow)
+TC-02	TC-02_pack.pdf	Passes every check	15	0	0	PASS	YES	
+TC-03	TC-03_pack.pdf	Passes every check	15	0	0	PASS	YES	name variants normalised by entity_name_key
+TC-04	TC-04_pack.pdf	Passes every check	15	0	0	PASS	YES	5 pages incl covering letter -> other (non-blocking)
+TC-05	TC-05_pack.pdf	Passes every check	15	0	0	PASS	YES	mixed date/money formats (30 June 2027, March 31 2027, USD 1.25 Million)
+TC-06	TC-06_pack.pdf	Does not pass	14	0	1	FAIL	YES	failed: R-EXP-01 CERT_EXPIRED (Valid Until 19/12/2026 < 2026-12-20)
+TC-07	TC-07_pack.pdf	Does not pass	14	0	1	FAIL	YES	failed: R-COI-01 COVERAGE_BELOW_MINIMUM (USD 500,000 < 1,000,000)
+TC-08	TC-08_pack.pdf	Does not pass	14	0	1	FAIL	YES	failed: R-NAME-01 ENTITY_NAME_MISMATCH (Insured: Component vs Components)
+TC-09	TC-09_pack.pdf	Does not pass	14	0	1	FAIL	YES	failed: R-SIGN-01 MISSING_SIGNATURE (signature line blank -> signed=false)
+TC-10	TC-10_pack.pdf	Does not pass	14	0	1	FAIL	YES	failed: R-DOC-01 MISSING_DOCUMENT (undertaking absent; other rules gated, 0 flags)
+TC-11	TC-11_pack.pdf	Does not pass	13	0	2	FAIL	YES	failed: R-DOC-01 MISSING_DOCUMENT (safety cert) + R-DOC-02 WRONG_DOCUMENT (tax invoice -> wrong_document)
+TC-12	TC-12_pack.pdf	Marked for human review	13	2	0	ABSTAIN	YES	flagged: R-EXP-01 CERT_EXPIRED (valid_until not read) + R-EXP-01b LOW_CONFIDENCE (valid_until_faint=Yes -> blurred block)
+TC-13	TC-13_pack.pdf	Marked for human review	14	1	0	ABSTAIN	YES	flagged: R-SIGN-01 MISSING_SIGNATURE (signed not read - illegible signature block)
+TC-14	TC-14_pack.pdf	Marked for human review	14	1	0	ABSTAIN	YES	flagged: R-COI-01 COVERAGE_BELOW_MINIMUM (coverage_limit_usd not read - occluded by stamp)
+TC-15	TC-15_pack.pdf	Marked for human review	14	1	0	ABSTAIN	YES	flagged: R-EXP-01b LOW_CONFIDENCE_VALID_UNTIL (valid_until_faint=Yes - faded 55% grey print)

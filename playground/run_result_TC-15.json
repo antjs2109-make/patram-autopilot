@@ -1,0 +1,286 @@
+{
+  "workflow": "Vendor Compliance & Safety Certificate Gatekeeper",
+  "ranAt": "2026-12-28T11:05:13.358Z",
+  "decision": {
+    "outcome": {
+      "status": "refer",
+      "title": "Marked for human review",
+      "summary": "1 of 15 checks are marked for human review: R-EXP-01b LOW_CONFIDENCE_VALID_UNTIL · Valid Until is printed clearly, not faint equals false."
+    },
+    "rules": [
+      {
+        "id": "f8gsy9s",
+        "label": "R-DOC-01 MISSING_DOCUMENT · Business registration certificate (Udyam) is in the pack equals true",
+        "status": "pass",
+        "detail": "R-DOC-01 MISSING_DOCUMENT · Business registration certificate (Udyam) is in the pack is true."
+      },
+      {
+        "id": "owak8bt",
+        "label": "R-DOC-01 MISSING_DOCUMENT · Occupational safety certificate (ISO 45001) is in the pack equals true",
+        "status": "pass",
+        "detail": "R-DOC-01 MISSING_DOCUMENT · Occupational safety certificate (ISO 45001) is in the pack is true."
+      },
+      {
+        "id": "pl49qok",
+        "label": "R-DOC-01 MISSING_DOCUMENT · Certificate of insurance (COI) is in the pack equals true",
+        "status": "pass",
+        "detail": "R-DOC-01 MISSING_DOCUMENT · Certificate of insurance (COI) is in the pack is true."
+      },
+      {
+        "id": "5eph9oo",
+        "label": "R-DOC-01 MISSING_DOCUMENT · Signed undertaking / self-declaration is in the pack equals true",
+        "status": "pass",
+        "detail": "R-DOC-01 MISSING_DOCUMENT · Signed undertaking / self-declaration is in the pack is true."
+      },
+      {
+        "id": "ibcq5em",
+        "label": "R-DOC-02 WRONG_DOCUMENT · No tax invoice, receipt, application or contract is in the pack equals false",
+        "status": "pass",
+        "detail": "R-DOC-02 WRONG_DOCUMENT · No tax invoice, receipt, application or contract is in the pack is false."
+      },
+      {
+        "id": "diqcxqm",
+        "label": "R-EXP-01 CERT_EXPIRED · Safety certificate Valid Until is on or after the check date 2026-12-20 (inclusive; unreadable → human review) is at least 2026-12-20",
+        "status": "pass",
+        "detail": "R-EXP-01 CERT_EXPIRED · Safety certificate Valid Until is on or after the check date 2026-12-20 (inclusive; unreadable → human review) is 30/06/2027, at least 2026-12-20."
+      },
+      {
+        "id": "uj3a992",
+        "label": "R-EXP-01b LOW_CONFIDENCE_VALID_UNTIL · Valid Until is printed clearly, not faint equals false",
+        "status": "flag",
+        "detail": "R-EXP-01b LOW_CONFIDENCE_VALID_UNTIL · Valid Until is printed clearly, not faint is true, not false."
+      },
+      {
+        "id": "p2ghthl",
+        "label": "R-EXP-02 INSURANCE_EXPIRED · Insurance Policy End is on or after the check date 2026-12-20 (inclusive; unreadable → human review) is at least 2026-12-20",
+        "status": "pass",
+        "detail": "R-EXP-02 INSURANCE_EXPIRED · Insurance Policy End is on or after the check date 2026-12-20 (inclusive; unreadable → human review) is 31/03/2027, at least 2026-12-20."
+      },
+      {
+        "id": "3rt3bo1",
+        "label": "R-COI-01 COVERAGE_BELOW_MINIMUM · Coverage Limit is at least USD 1,000,000 and in USD (unreadable → human review) equals true",
+        "status": "pass",
+        "detail": "R-COI-01 COVERAGE_BELOW_MINIMUM · Coverage Limit is at least USD 1,000,000 and in USD (unreadable → human review) is true."
+      },
+      {
+        "id": "i7wz8kw",
+        "label": "R-NAME-01 ENTITY_NAME_MISMATCH · Safety certificate 'Issued To' is the same entity as the business registration equals true",
+        "status": "pass",
+        "detail": "R-NAME-01 ENTITY_NAME_MISMATCH · Safety certificate 'Issued To' is the same entity as the business registration is true."
+      },
+      {
+        "id": "g8kwjck",
+        "label": "R-NAME-01 ENTITY_NAME_MISMATCH · Insurance 'Insured' is the same entity as the business registration equals true",
+        "status": "pass",
+        "detail": "R-NAME-01 ENTITY_NAME_MISMATCH · Insurance 'Insured' is the same entity as the business registration is true."
+      },
+      {
+        "id": "pmbxbi3",
+        "label": "R-NAME-01 ENTITY_NAME_MISMATCH · Undertaking 'Declarant Entity' is the same entity as the business registration equals true",
+        "status": "pass",
+        "detail": "R-NAME-01 ENTITY_NAME_MISMATCH · Undertaking 'Declarant Entity' is the same entity as the business registration is true."
+      },
+      {
+        "id": "g9l6tht",
+        "label": "R-REG-01 INVALID_REGISTRATION_NO · Registration No. has the Udyam shape UDYAM-XX-00-000000 equals true",
+        "status": "pass",
+        "detail": "R-REG-01 INVALID_REGISTRATION_NO · Registration No. has the Udyam shape UDYAM-XX-00-000000 is true."
+      },
+      {
+        "id": "2pss419",
+        "label": "R-SIGN-01 MISSING_SIGNATURE · Undertaking has a signature (blank → reject; illegible → human review) equals true",
+        "status": "pass",
+        "detail": "R-SIGN-01 MISSING_SIGNATURE · Undertaking has a signature (blank → reject; illegible → human review) is true."
+      },
+      {
+        "id": "c82xct4",
+        "label": "Check date (as_of) equals 2026-12-20",
+        "status": "pass",
+        "detail": "Check date (as_of) is 2026-12-20."
+      }
+    ],
+    "figures": [
+      {
+        "label": "Check date (as_of)",
+        "value": "2026-12-20"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Vendor compliance pack",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "sp",
+      "title": "Cut the pack into documents",
+      "type": "split",
+      "status": "done",
+      "facts": {
+        "documents": 4,
+        "items": [
+          {
+            "index": 1,
+            "label": "Document 1",
+            "type": null,
+            "pages": "Page 1",
+            "page_count": 1,
+            "first_page": 1
+          },
+          {
+            "index": 2,
+            "label": "Document 2",
+            "type": null,
+            "pages": "Page 2",
+            "page_count": 1,
+            "first_page": 2
+          },
+          {
+            "index": 3,
+            "label": "Document 3",
+            "type": null,
+            "pages": "Page 3",
+            "page_count": 1,
+            "first_page": 3
+          },
+          {
+            "index": 4,
+            "label": "Document 4",
+            "type": null,
+            "pages": "Page 4",
+            "page_count": 1,
+            "first_page": 4
+          }
+        ]
+      },
+      "text": "1. Page 1\n2. Page 2\n3. Page 3\n4. Page 4",
+      "note": "4 documents in 4 pages.",
+      "error": null
+    },
+    {
+      "id": "fe",
+      "title": "Each document",
+      "type": "foreach",
+      "status": "done",
+      "facts": {
+        "count": 4,
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "items": [
+          {
+            "index": 1,
+            "label": "Document 1",
+            "type": null,
+            "pages": "Page 1",
+            "page_count": 1,
+            "first_page": 1,
+            "kind": "business_registration",
+            "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+            "entity_name_key": "SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED",
+            "registration_no": "UDYAM-MH-00-000417",
+            "registered_on": "12/04/2024",
+            "certificate_status": "Active",
+            "passed": true
+          },
+          {
+            "index": 2,
+            "label": "Document 2",
+            "type": null,
+            "pages": "Page 2",
+            "page_count": 1,
+            "first_page": 2,
+            "kind": "safety_certificate",
+            "certificate_no": "SAFE-2026-0417",
+            "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+            "entity_name_key": "SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED",
+            "valid_from": "15/01/2026",
+            "valid_until": "30/06/2027",
+            "valid_until_faint": true,
+            "standard": "ISO 45001:2018 — Occupational Health and Safety Management Systems",
+            "signatory": "M. Iyer, Lead Auditor",
+            "passed": true
+          },
+          {
+            "index": 3,
+            "label": "Document 3",
+            "type": null,
+            "pages": "Page 3",
+            "page_count": 1,
+            "first_page": 3,
+            "kind": "insurance_coi",
+            "policy_no": "CGL-SYN-2026-880417",
+            "insurer": "Kaveri General Insurance Co. (fictional sample insurer)",
+            "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+            "entity_name_key": "SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED",
+            "valid_from": "01/04/2026",
+            "valid_until": "31/03/2027",
+            "coverage_limit_usd": 2000000,
+            "coverage_currency": "USD",
+            "passed": true
+          },
+          {
+            "index": 4,
+            "label": "Document 4",
+            "type": null,
+            "pages": "Page 4",
+            "page_count": 1,
+            "first_page": 4,
+            "kind": "undertaking",
+            "entity_name": "Suryodaya Precision Components Pvt. Ltd.",
+            "entity_name_key": "SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED",
+            "signatory": "Ananya Kulkarni, Director",
+            "signed": true,
+            "date_signed": "01/12/2026",
+            "passed": true
+          }
+        ]
+      },
+      "text": "1. label=Document 1, type=, pages=Page 1, page_count=1, first_page=1, kind=business_registration, entity_name=Suryodaya Precision Components Pvt. Ltd., entity_name_key=SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED, registration_no=UDYAM-MH-00-000417, registered_on=12/04/2024, certificate_status=Active\n2. label=Document 2, type=, pages=Page 2, page_count=1, first_page=2, kind=safety_certificate, certificate_no=SAFE-2026-0417, entity_name=Suryodaya Precision Components Pvt. Ltd., entity_name_key=SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED, valid_from=15/01/2026, valid_until=30/06/2027, valid_until_faint=true, standard=ISO 45001:2018 — Occupational Health and Safety Management Systems, signatory=M. Iyer, Lead Auditor\n3. label=Document 3, type=, pages=Page 3, page_count=1, first_page=3, kind=insurance_coi, policy_no=CGL-SYN-2026-880417, insurer=Kaveri General Insurance Co. (fictional sample insurer), entity_name=Suryodaya Precision Components Pvt. Ltd., entity_name_key=SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED, valid_from=01/04/2026, valid_until=31/03/2027, coverage_limit_usd=2000000, coverage_currency=USD\n4. label=Document 4, type=, pages=Page 4, page_count=1, first_page=4, kind=undertaking, entity_name=Suryodaya Precision Components Pvt. Ltd., entity_name_key=SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED, signatory=Ananya Kulkarni, Director, signed=true, date_signed=01/12/2026",
+      "note": "4 items done, 4 passed.",
+      "error": null
+    },
+    {
+      "id": "c1",
+      "title": "Compliance checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "checked_on": "2026-12-20"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "r1",
+      "title": "Compliance desk review",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": false,
+        "outcome": "reject",
+        "edited": []
+      },
+      "text": "",
+      "note": "Turned down by you. The blocks that follow “reject” take it from here.",
+      "error": null
+    },
+    {
+      "id": "r2",
+      "title": "Procurement sign-off (auto-clear)",
+      "type": "review",
+      "status": "skipped",
+      "facts": {},
+      "text": "",
+      "note": "Skipped: its condition was not met.",
+      "error": null
+    }
+  ]
+}

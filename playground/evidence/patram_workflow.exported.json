@@ -1,0 +1,498 @@
+{
+  "id": "ful78sm",
+  "name": "Vendor Compliance & Safety Certificate Gatekeeper",
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Vendor compliance pack",
+      "after": [],
+      "type": "document",
+      "expected": "a quarterly vendor compliance pack: business registration certificate, occupational safety certificate, certificate of insurance, and a signed undertaking (one document per page)",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "TC-15_pack.pdf"
+    },
+    {
+      "id": "sp",
+      "title": "Cut the pack into documents",
+      "after": [
+        "d1"
+      ],
+      "type": "split",
+      "doc": "d1",
+      "method": "pages",
+      "types": [],
+      "perDocument": 1,
+      "when": null
+    },
+    {
+      "id": "fe",
+      "title": "Each document",
+      "after": [
+        "sp"
+      ],
+      "type": "foreach",
+      "source": "sp",
+      "cap": 6,
+      "body": [
+        {
+          "id": "bc",
+          "title": "Kind",
+          "after": [],
+          "type": "classify",
+          "doc": "@item",
+          "pages": {
+            "mode": "first",
+            "list": ""
+          },
+          "labels": [
+            "business_registration",
+            "safety_certificate",
+            "insurance_coi",
+            "undertaking",
+            "wrong_document",
+            "other"
+          ],
+          "descriptions": [
+            "UDYAM / business registration certificate: a page with Registration No., Enterprise Name and Date of Registration",
+            "occupational safety & health compliance / ISO 45001 certificate: a page with Certificate No., Issued To and Valid Until",
+            "certificate of insurance / commercial general liability policy: a page with Policy No., Insurer, Insured, Coverage Limit and Policy End",
+            "undertaking / self-declaration of compliance: a page where the vendor declares compliance and signs (Declarant Entity, Signature)",
+            "a document that belongs to another process and is NOT part of a compliance pack: tax invoice, receipt, purchase order, application form, or contract / service agreement",
+            "a covering letter or any other page that is none of the above (non-blocking)"
+          ],
+          "when": null
+        },
+        {
+          "id": "bx1",
+          "title": "From the business registration",
+          "after": [
+            "bc"
+          ],
+          "type": "extract",
+          "doc": "@item",
+          "pages": {
+            "mode": "first",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "entity_name",
+              "kind": "str",
+              "hint": "Enterprise Name, as printed"
+            },
+            {
+              "key": "entity_name_key",
+              "kind": "str",
+              "hint": "Enterprise Name — the name written for exact comparison: CAPITALS only, no punctuation; write Pvt / Pvt. as PRIVATE and Ltd / Ltd. / Limited as LIMITED; single spaces (example: SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED)"
+            },
+            {
+              "key": "registration_no",
+              "kind": "str",
+              "hint": "Registration No., exactly as printed, e.g. UDYAM-MH-00-000417 (keep the hyphens)"
+            },
+            {
+              "key": "registered_on",
+              "kind": "date",
+              "hint": "Date of Registration, written as YYYY-MM-DD"
+            },
+            {
+              "key": "certificate_status",
+              "kind": "str",
+              "hint": "Certificate Status, e.g. Active"
+            }
+          ],
+          "when": {
+            "block": "bc",
+            "field": "label",
+            "op": "equals",
+            "value": "business_registration"
+          }
+        },
+        {
+          "id": "bx2",
+          "title": "From the safety certificate",
+          "after": [
+            "bc"
+          ],
+          "type": "extract",
+          "doc": "@item",
+          "pages": {
+            "mode": "first",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "certificate_no",
+              "kind": "str",
+              "hint": "Certificate No., exactly as printed, e.g. SAFE-2026-0417"
+            },
+            {
+              "key": "entity_name",
+              "kind": "str",
+              "hint": "Issued To, as printed"
+            },
+            {
+              "key": "entity_name_key",
+              "kind": "str",
+              "hint": "Issued To — the name written for exact comparison: CAPITALS only, no punctuation; write Pvt / Pvt. as PRIVATE and Ltd / Ltd. / Limited as LIMITED; single spaces (example: SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED)"
+            },
+            {
+              "key": "valid_from",
+              "kind": "date",
+              "hint": "Valid From, written as YYYY-MM-DD (15 Jan 2026 → 2026-01-15)"
+            },
+            {
+              "key": "valid_until",
+              "kind": "date",
+              "hint": "Valid Until, written as YYYY-MM-DD (30 June 2027 → 2027-06-30). If the value is covered, blurred or unreadable, return null — do not guess"
+            },
+            {
+              "key": "valid_until_faint",
+              "kind": "bool",
+              "hint": "true if the Valid Until date is printed faintly (light grey / washed out) compared with the rest of the page; false if it is printed clearly in normal dark ink; null if there is no readable date"
+            },
+            {
+              "key": "standard",
+              "kind": "str",
+              "hint": "Standard, e.g. ISO 45001:2018"
+            },
+            {
+              "key": "signatory",
+              "kind": "str",
+              "hint": "Authorised Signatory, as printed"
+            }
+          ],
+          "when": {
+            "block": "bc",
+            "field": "label",
+            "op": "equals",
+            "value": "safety_certificate"
+          }
+        },
+        {
+          "id": "bx3",
+          "title": "From the insurance certificate",
+          "after": [
+            "bc"
+          ],
+          "type": "extract",
+          "doc": "@item",
+          "pages": {
+            "mode": "first",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "policy_no",
+              "kind": "str",
+              "hint": "Policy No., exactly as printed, e.g. CGL-SYN-2026-880417"
+            },
+            {
+              "key": "insurer",
+              "kind": "str",
+              "hint": "Insurer, as printed"
+            },
+            {
+              "key": "entity_name",
+              "kind": "str",
+              "hint": "Insured, as printed"
+            },
+            {
+              "key": "entity_name_key",
+              "kind": "str",
+              "hint": "Insured — the name written for exact comparison: CAPITALS only, no punctuation; write Pvt / Pvt. as PRIVATE and Ltd / Ltd. / Limited as LIMITED; single spaces (example: SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED)"
+            },
+            {
+              "key": "valid_from",
+              "kind": "date",
+              "hint": "Policy Start, written as YYYY-MM-DD"
+            },
+            {
+              "key": "valid_until",
+              "kind": "date",
+              "hint": "Policy End, written as YYYY-MM-DD (March 31, 2027 → 2027-03-31). If the value is covered, blurred or unreadable, return null — do not guess"
+            },
+            {
+              "key": "coverage_limit_usd",
+              "kind": "money",
+              "hint": "Coverage Limit as a plain number in US dollars, no 'USD', commas or words: USD 2,000,000 → 2000000; USD 1.25 Million → 1250000. If covered or unreadable, return null — do not guess"
+            },
+            {
+              "key": "coverage_currency",
+              "kind": "code",
+              "hint": "the 3-letter currency of the Coverage Limit, e.g. USD; null if unreadable"
+            }
+          ],
+          "when": {
+            "block": "bc",
+            "field": "label",
+            "op": "equals",
+            "value": "insurance_coi"
+          }
+        },
+        {
+          "id": "bx4",
+          "title": "From the undertaking",
+          "after": [
+            "bc"
+          ],
+          "type": "extract",
+          "doc": "@item",
+          "pages": {
+            "mode": "first",
+            "list": ""
+          },
+          "fields": [
+            {
+              "key": "entity_name",
+              "kind": "str",
+              "hint": "Declarant Entity, as printed"
+            },
+            {
+              "key": "entity_name_key",
+              "kind": "str",
+              "hint": "Declarant Entity — the name written for exact comparison: CAPITALS only, no punctuation; write Pvt / Pvt. as PRIVATE and Ltd / Ltd. / Limited as LIMITED; single spaces (example: SURYODAYA PRECISION COMPONENTS PRIVATE LIMITED)"
+            },
+            {
+              "key": "signatory",
+              "kind": "str",
+              "hint": "Authorised Signatory, as printed"
+            },
+            {
+              "key": "signed",
+              "kind": "bool",
+              "hint": "true if a signature is present (handwritten, or written as /s/ Name); false if the Signature line is blank; null if the signature is smudged, covered or illegible"
+            },
+            {
+              "key": "date_signed",
+              "kind": "date",
+              "hint": "Date, written as YYYY-MM-DD"
+            }
+          ],
+          "when": {
+            "block": "bc",
+            "field": "label",
+            "op": "equals",
+            "value": "undertaking"
+          }
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "c1",
+      "title": "Compliance checks",
+      "after": [
+        "fe"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "f8gsy9s",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "any(has(fe.items[*].kind, \"business_registration\"))",
+          "label": "R-DOC-01 MISSING_DOCUMENT · Business registration certificate (Udyam) is in the pack"
+        },
+        {
+          "id": "owak8bt",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "any(has(fe.items[*].kind, \"safety_certificate\"))",
+          "label": "R-DOC-01 MISSING_DOCUMENT · Occupational safety certificate (ISO 45001) is in the pack"
+        },
+        {
+          "id": "pl49qok",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "any(has(fe.items[*].kind, \"insurance_coi\"))",
+          "label": "R-DOC-01 MISSING_DOCUMENT · Certificate of insurance (COI) is in the pack"
+        },
+        {
+          "id": "5eph9oo",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "any(has(fe.items[*].kind, \"undertaking\"))",
+          "label": "R-DOC-01 MISSING_DOCUMENT · Signed undertaking / self-declaration is in the pack"
+        },
+        {
+          "id": "ibcq5em",
+          "field": "",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "any(has(fe.items[*].kind, \"wrong_document\"))",
+          "label": "R-DOC-02 WRONG_DOCUMENT · No tax invoice, receipt, application or contract is in the pack"
+        },
+        {
+          "id": "diqcxqm",
+          "field": "",
+          "op": "at_least",
+          "value": "2026-12-20",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"safety_certificate\")), fe.items[kind=safety_certificate].valid_until, \"2026-12-20\")",
+          "label": "R-EXP-01 CERT_EXPIRED · Safety certificate Valid Until is on or after the check date 2026-12-20 (inclusive; unreadable → human review)"
+        },
+        {
+          "id": "uj3a992",
+          "field": "",
+          "op": "equals",
+          "value": "false",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(any(has(fe.items[*].kind, \"safety_certificate\")), fe.items[kind=safety_certificate].valid_until_faint, \"false\")",
+          "label": "R-EXP-01b LOW_CONFIDENCE_VALID_UNTIL · Valid Until is printed clearly, not faint"
+        },
+        {
+          "id": "p2ghthl",
+          "field": "",
+          "op": "at_least",
+          "value": "2026-12-20",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"insurance_coi\")), fe.items[kind=insurance_coi].valid_until, \"2026-12-20\")",
+          "label": "R-EXP-02 INSURANCE_EXPIRED · Insurance Policy End is on or after the check date 2026-12-20 (inclusive; unreadable → human review)"
+        },
+        {
+          "id": "3rt3bo1",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"insurance_coi\")), if(fe.items[kind=insurance_coi].coverage_limit_usd >= 1000000, if(fe.items[kind=insurance_coi].coverage_currency == \"USD\", true, false), false), \"true\")",
+          "label": "R-COI-01 COVERAGE_BELOW_MINIMUM · Coverage Limit is at least USD 1,000,000 and in USD (unreadable → human review)"
+        },
+        {
+          "id": "i7wz8kw",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"safety_certificate\")), if(fe.items[kind=business_registration].entity_name_key == fe.items[kind=safety_certificate].entity_name_key, true, false), \"true\")",
+          "label": "R-NAME-01 ENTITY_NAME_MISMATCH · Safety certificate 'Issued To' is the same entity as the business registration"
+        },
+        {
+          "id": "g8kwjck",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"insurance_coi\")), if(fe.items[kind=business_registration].entity_name_key == fe.items[kind=insurance_coi].entity_name_key, true, false), \"true\")",
+          "label": "R-NAME-01 ENTITY_NAME_MISMATCH · Insurance 'Insured' is the same entity as the business registration"
+        },
+        {
+          "id": "pmbxbi3",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"undertaking\")), if(fe.items[kind=business_registration].entity_name_key == fe.items[kind=undertaking].entity_name_key, true, false), \"true\")",
+          "label": "R-NAME-01 ENTITY_NAME_MISMATCH · Undertaking 'Declarant Entity' is the same entity as the business registration"
+        },
+        {
+          "id": "g9l6tht",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"business_registration\")), if(has(fe.items[kind=business_registration].registration_no, \"UDYAM-\") && len(fe.items[kind=business_registration].registration_no) == 18 && len(digits(fe.items[kind=business_registration].registration_no)) == 8, true, false), \"true\")",
+          "label": "R-REG-01 INVALID_REGISTRATION_NO · Registration No. has the Udyam shape UDYAM-XX-00-000000"
+        },
+        {
+          "id": "2pss419",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(any(has(fe.items[*].kind, \"undertaking\")), fe.items[kind=undertaking].signed, \"true\")",
+          "label": "R-SIGN-01 MISSING_SIGNATURE · Undertaking has a signature (blank → reject; illegible → human review)"
+        },
+        {
+          "id": "c82xct4",
+          "field": "",
+          "op": "equals",
+          "value": "2026-12-20",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "\"2026-12-20\"",
+          "key": "checked_on",
+          "label": "Check date (as_of)"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Compliance desk review",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "instruction": "A person makes the call on what the rules could not. FAIL (a check failed): return the pack to the vendor with the failed reason codes. ABSTAIN (a check is marked for human review because a value was unreadable or printed faintly): open the document, confirm or correct the field, and approve only when it is verified. PASS (every check passed): approve the auto-clear sign-off.",
+      "editable": true,
+      "ports": true,
+      "when": null
+    },
+    {
+      "id": "r2",
+      "title": "Procurement sign-off (auto-clear)",
+      "after": [
+        "r1"
+      ],
+      "type": "review",
+      "instruction": "Second person: confirm the machine checks passed and the clearance form is filled from the extracted fields, then approve to clear the vendor for the quarter.",
+      "editable": false,
+      "when": {
+        "block": "r1",
+        "field": "outcome",
+        "op": "equals",
+        "value": "approve"
+      }
+    }
+  ],
+  "version": 2,
+  "real": [
+    "Verify the Udyam registration number on the Udyam portal",
+    "Check the ISO 45001 certificate with the certification body",
+    "Confirm the insurance policy with the insurer",
+    "Call the undertaking's signatory if the signature is illegible",
+    "Record the quarterly clearance in the ERP vendor master"
+  ]
+}
